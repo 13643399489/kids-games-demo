@@ -1,37 +1,68 @@
-/* 离线缓存：先网络，断网回缓存。改版本号即换新缓存 */
-const CACHE = 'kids-v3-1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+/* 认颜色·数一数 —— Service Worker
+ * 目标：加到手机主屏后断网也能玩。
+ * 策略：安装时预缓存（cache-first），改版本号即整体换新。
+ * 零外链：只接管本站（同源）资源，跨域请求一律不碰。
+ */
+const VERSION = "2026.12.08-01";
+const CACHE = "kids-colors-count-" + VERSION;
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon-180.png",
+  "./icons/favicon-32.png",
+  "./week.html"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
+self.addEventListener("activate", event => {
+  event.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(
+        keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); return r; })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
-    );
-    return;
-  }
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;  // 本站以外不接管
 
-  e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(r => {
-      const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r;
-    }).catch(() => hit))
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(hit => {
+      if (hit) return hit;
+      return fetch(req).then(res => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => {
+        if (req.mode === "navigate") return caches.match("./index.html");
+        return Response.error();
+      });
+    })
   );
+});
+
+/* 页面可主动要求新版本立刻接管 */
+self.addEventListener("message", event => {
+  if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
