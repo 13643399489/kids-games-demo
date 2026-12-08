@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一周亲子活动表 · 认颜色·数一数</title>
+<style>
+  :root{
+    --bg:#fff8ef; --ink:#3a2f28; --muted:#8b7d72; --line:#e8d7c2; --soft:#fdf1de;
+    --red:#e8503a; --yellow:#f0ad1e; --blue:#3f8fd8; --green:#4aa96c; --purple:#8a6bd4; --orange:#ef8a3c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#e9e4dc;color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .sheet{
+    width:210mm; min-height:297mm; margin:16px auto; background:var(--bg); padding:11mm 12mm;
+    box-shadow:0 6px 24px rgba(58,47,40,.16);
+  }
+  /* ---------- 页眉 ---------- */
+  .hd{display:flex; align-items:flex-end; justify-content:space-between; gap:8mm; border-bottom:2.5px solid var(--ink); padding-bottom:2.4mm}
+  .hd h1{margin:0; font-size:21pt; letter-spacing:.6px; line-height:1.15}
+  .hd .sub{margin:1.2mm 0 0; font-size:8.8pt; color:var(--muted)}
+  .dots{display:flex; gap:2.2mm; margin-bottom:.6mm}
+  .dots i{display:block; width:6mm; height:6mm; border-radius:50%}
+  .k{display:flex; flex-wrap:wrap; gap:1.6mm 6mm; margin:2.6mm 0 0; font-size:9.4pt; color:#4a3f38}
+  .k span{display:inline-block; border-bottom:1px solid #cbb8a1; min-width:24mm; padding:0 2mm}
+  /* ---------- 正文说明 ---------- */
+  .lead{font-size:9.2pt; line-height:1.6; color:#4a3f38; margin:2.6mm 0 3mm;
+        background:var(--soft); border-radius:3mm; padding:2.4mm 3.4mm}
+  .lead b{font-weight:800}
+  /* ---------- 表格 ---------- */
+  table{width:100%; border-collapse:collapse; table-layout:fixed}
+  th,td{border:1px solid var(--line); padding:1.7mm 2.2mm; vertical-align:top; font-size:8.7pt; line-height:1.5}
+  thead th{background:var(--ink); color:#fff; font-size:8.4pt; font-weight:800; text-align:left; letter-spacing:.4px; border-color:var(--ink)}
+  tbody tr:nth-child(even){background:#fffdf9}
+  .day{width:14mm; text-align:center; font-weight:800; font-size:9pt}
+  .day em{display:block; font-style:normal; font-weight:600; font-size:7pt; color:var(--muted); margin-top:.4mm}
+  .online{width:27mm; font-size:8.2pt}
+  .online .lv{display:inline-block; font-size:7.2pt; font-weight:800; color:#fff; background:var(--ink);
+               border-radius:999px; padding:.4mm 1.8mm; margin-bottom:1mm}
+  .online .lv.num{background:#6b5a4c}
+  .offline{width:66mm}
+  .offline b{font-weight:800}
+  .offline .step{display:block; color:#4a3f38}
+  .talk{color:#6b5a4c; font-size:8.3pt}
+  .talk q{font-style:normal; color:var(--ink); font-weight:700}
+  .chk{width:10mm; text-align:center}
+  .chk i{display:inline-block; width:5mm; height:5mm; border:1.4px solid #b9a894; border-radius:1.2mm}
+  .bar{width:1.5mm; padding:0}
+  .bar span{display:block; width:100%; height:100%; min-height:12mm}
+  /* ---------- 页脚 ---------- */
+  .ft{margin-top:3mm; display:flex; justify-content:space-between; gap:6mm; align-items:flex-start;
+      border-top:1.2px dashed var(--line); padding-top:2.4mm; font-size:7.8pt; color:var(--muted); line-height:1.55}
+  .ft .sign{white-space:nowrap; color:#4a3f38}
+  /* ---------- 屏幕上的打印按钮 ---------- */
+  .noprint{position:fixed; right:16px; bottom:16px; z-index:9}
+  .noprint button{
+    border:0; border-radius:999px; padding:13px 24px; font:800 15px/1 inherit; cursor:pointer;
+    background:var(--ink); color:#fff; box-shadow:0 6px 18px rgba(58,47,40,.28)
+  }
+  /* ---------- 打印 ---------- */
+  @page{ size:A4; margin:0 }
+  @media print{
+    html,body{background:#fff}
+    .sheet{width:auto; min-height:0; margin:0; box-shadow:none; padding:10mm 12mm}
+    .noprint{display:none}
+    tr,td,th{break-inside:avoid; page-break-inside:avoid}
+    thead{display:table-header-group}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header class="hd">
+    <div>
+      <h1>一周亲子活动表</h1>
+      <p class="sub">配上手机上的「认颜色 · 数一数」小游戏 —— 每天先玩 1 关，再动手做 1 件事</p>
+    </div>
+    <div class="dots">
+      <i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--blue)"></i>
+      <i style="background:var(--green)"></i><i style="background:var(--purple)"></i><i style="background:var(--orange)"></i>
+    </div>
+  </header>
+
+  <p class="k">
+    本周：<span></span>月<span></span>日 &nbsp;至&nbsp; <span></span>月<span></span>日
+    &nbsp;&nbsp;孩子年龄：<span style="min-width:14mm"></span>岁
+    &nbsp;&nbsp;家长：<span style="min-width:20mm"></span>
+  </p>
+
+  <p class="lead">
+    <b>怎么用：</b>每天固定 5–10 分钟，<b>先线上、后线下</b>。线上只用眼睛和耳朵认，线下用手和脚去找 —— 孩子记住的是摸过的东西，不是屏幕。<br>
+    <b>三条底线：</b>不纠正发音只示范；孩子答错就说「我们再看看」，不评判；一天只做一件事，做完就打勾，别加量。
+  </p>
+
+  <table>
+    <colgroup>
+      <col style="width:1.5mm"><col class="day"><col class="online"><col class="offline"><col class="talk"><col class="chk">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="bar"></th>
+        <th>星期</th>
+        <th>线上玩哪一关</th>
+        <th>线下做什么（5–10 分钟）</th>
+        <th>说给他听</th>
+        <th>完成</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bar"><span style="background:var(--red)"></span></td>
+        <td class="day">周一<em>认颜色</em></td>
+        <td class="online"><span class="lv">认颜色</span><br>红色题</td>
+        <td class="offline"><b>红色大搜捕</b>
+          <span class="step">给一个红筐（或红盆），10 分钟内把家里红色的东西搬进去：红袜子、红苹果、红积木。</span>
+          <span class="step">搬完一起数：筐里有几样红？</span></td>
+        <td class="talk"><q>这个也是红的</q><br>只说这一句，不要考他。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:var(--yellow)"></span></td>
+        <td class="day">周二<em>认颜色</em></td>
+        <td class="online"><span class="lv">认颜色</span><br>黄色题</td>
+        <td class="offline"><b>厨房找黄色</b>
+          <span class="step">进厨房，只找黄色吃的：香蕉、玉米、柠檬、鸡蛋黄。</span>
+          <span class="step">找到的放桌上排一排，让他指着说一遍名字。</span></td>
+        <td class="talk"><q>香蕉是黄色的</q><br>名词在前，颜色在后。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:var(--blue)"></span></td>
+        <td class="day">周三<em>认颜色</em></td>
+        <td class="online"><span class="lv">认颜色</span><br>蓝色题</td>
+        <td class="offline"><b>蓝色的三种地方</b>
+          <span class="step">找一个蓝色的衣服、一片蓝色的天、一盆蓝蓝的水。</span>
+          <span class="step">洗手时玩水，说「水是蓝的」（不较真，先记住颜色）。</span></td>
+        <td class="talk"><q>天是蓝的</q><br>指给他看，别问「这是什么颜色」。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:var(--green)"></span></td>
+        <td class="day">周四<em>认颜色</em></td>
+        <td class="online"><span class="lv">认颜色</span><br>绿色题</td>
+        <td class="offline"><b>阳台摸绿叶</b>
+          <span class="step">摸三片不同的绿叶子（绿萝、吊兰、树叶子都行），一片一片摸、一片一片说。</span>
+          <span class="step">摸完挑一片夹进书里，明天再看。</span></td>
+        <td class="talk"><q>叶子是绿的</q><br>加上「摸起来滑滑的」更好。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:var(--orange)"></span></td>
+        <td class="day">周五<em>认颜色</em></td>
+        <td class="online"><span class="lv">认颜色</span><br>橙色 / 紫色题</td>
+        <td class="offline"><b>颜色收工：找两个</b>
+          <span class="step">一个橙的（橘子、南瓜、胡萝卜），一个紫的（茄子、葡萄、紫毛巾）。</span>
+          <span class="step">把橘子剥开分着吃，边吃边说橙色。</span></td>
+        <td class="talk"><q>橘子是橙色的</q><br>吃的东西最容易记住。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:#6b5a4c"></span></td>
+        <td class="day">周六<em>数一数</em></td>
+        <td class="online"><span class="lv num">数一数</span><br>2–3 个的题</td>
+        <td class="offline"><b>摆三个，一个个数</b>
+          <span class="step">摆 3 个积木（或 3 个勺子），摆的时候一个一个放，手放一个嘴数一个。</span>
+          <span class="step">再让他自己摆 2 个，问你「几个？」</span></td>
+        <td class="talk"><q>一、二、三</q><br>手和嘴必须同步，慢一点。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+      <tr>
+        <td class="bar"><span style="background:#6b5a4c"></span></td>
+        <td class="day">周日<em>数一数</em></td>
+        <td class="online"><span class="lv num">数一数</span><br>4–6 个的题</td>
+        <td class="offline"><b>开饭前摆碗筷</b>
+          <span class="step">让他给家里每个人摆 1 个碗、1 双筷子，摆一个数一个。</span>
+          <span class="step">摆完问：一共几个人？几双筷子？</span></td>
+        <td class="talk"><q>爸爸一个，妈妈一个</q><br>用「一个」不用「1」。</td>
+        <td class="chk"><i></i></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="ft">
+    <div>
+      <b style="color:#4a3f38">下周可以这样升级：</b>颜色认稳了，把「找红色」换成「找红色的和圆的东西」；数数认稳了，加到 7–8 个，或者数楼梯台阶。<br>
+      玩法目标对照《3-6 岁儿童学习与发展指南》科学领域「感知形状与颜色、手口一致点数」。游戏不联网、不收集任何数据、无广告内购。
+    </div>
+    <div class="sign">家长签字：<span style="display:inline-block;min-width:28mm;border-bottom:1px solid #b9a894"></span></div>
+  </div>
+</div>
+
+<div class="noprint">
+  <button onclick="window.print()">打印这张表</button>
+</div>
+
+</body>
+</html>
