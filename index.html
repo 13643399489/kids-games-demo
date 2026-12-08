@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ef">
+<title>认颜色 · 数一数｜3-6岁亲子小游戏</title>
+<style>
+  :root{
+    --bg:#fff8ef; --ink:#3a2f28; --muted:#8b7d72;
+    --card:#ffffff; --line:#efe2d2;
+    --red:#e8503a; --yellow:#f5b731; --blue:#3f8fd8; --green:#4aa96c; --purple:#8a6bd4; --orange:#ef8a3c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow:hidden; touch-action:manipulation; user-select:none;
+  }
+  #app{width:100%; max-width:920px; height:100%; max-height:100%; display:flex; flex-direction:column; padding:16px; gap:14px}
+  .grow{flex:1; min-height:0}
+
+  /* ---------- 家长页 ---------- */
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; overflow:auto}
+  .panel h1{font-size:26px; margin:0 0 6px}
+  .panel h2{font-size:17px; margin:18px 0 6px; color:var(--muted); font-weight:600}
+  .panel p,.panel li{font-size:16px; line-height:1.7; margin:6px 0}
+  .panel ul{padding-left:20px; margin:6px 0}
+  .tag{display:inline-block; font-size:13px; background:#fdf1de; color:#a9772f; border-radius:999px; padding:4px 10px; margin:2px 6px 2px 0}
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    border:0; border-radius:20px; font-family:inherit; font-weight:700; cursor:pointer;
+    background:#3a2f28; color:#fff; font-size:20px; padding:16px 26px; min-height:56px;
+    box-shadow:0 6px 0 rgba(58,47,40,.18); transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 3px 0 rgba(58,47,40,.18)}
+  .btn.ghost{background:#fff; color:#3a2f28; border:2px solid var(--line); box-shadow:none}
+  .btn.ghost:active{transform:translateY(1px)}
+  .row{display:flex; gap:12px; flex-wrap:wrap}
+  .row.center{justify-content:center}
+
+  /* ---------- 游戏顶部 ---------- */
+  .bar{display:flex; align-items:center; gap:10px}
+  .dots{display:flex; gap:6px; flex:1}
+  .dot{height:8px; flex:1; border-radius:4px; background:#eadfce}
+  .dot.on{background:#3a2f28}
+  .quit{font-size:15px; color:var(--muted); background:none; border:0; padding:10px 6px; cursor:pointer}
+
+  /* ---------- 题面 ---------- */
+  .prompt{text-align:center; font-size:19px; color:var(--muted); line-height:1.5}
+  .stage{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap}
+
+  /* 目标物 */
+  .target{
+    width:min(38vh,240px); aspect-ratio:1; border-radius:28px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.05);
+  }
+  .target .shape{width:74%; height:74%; border-radius:50%}
+
+  /* 计数区 */
+  .counters{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:520px}
+  .counters .item{width:clamp(44px,11vw,74px); aspect-ratio:1; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:clamp(24px,7vw,40px)}
+
+  /* 选项 */
+  .options{display:grid; gap:12px; width:100%}
+  .options.c2{grid-template-columns:repeat(2,1fr)}
+  .options.c4{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:700px){ .options.c4{grid-template-columns:repeat(4,1fr)} }
+  .opt{
+    border:3px solid var(--line); background:#fff; border-radius:24px; cursor:pointer;
+    min-height:clamp(84px,20vh,130px); display:flex; align-items:center; justify-content:center;
+    font-size:clamp(28px,9vw,46px); font-weight:800; color:var(--ink);
+    transition:transform .08s ease, border-color .15s ease;
+  }
+  .opt:active{transform:scale(.96)}
+  .opt .chip{width:60%; height:60%; border-radius:50%}
+  .opt.right{border-color:#4aa96c; background:#eefaf1}
+  .opt.wrong{animation:shake .32s ease; border-color:#e8503a; background:#fdf0ee}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  .spark{position:fixed; pointer-events:none; font-size:34px; animation:pop .9s ease forwards}
+  @keyframes pop{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-90px) scale(1.4)}}
+
+  /* ---------- 结束页 ---------- */
+  .done{text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:center}
+  .stars{font-size:46px; letter-spacing:6px}
+
+  .landscape-hint{display:none}
+  @media (orientation:landscape) and (max-height:460px){
+    .prompt{font-size:16px}
+    .target{width:min(46vh,190px)}
+    .options.c2,.options.c4{grid-template-columns:repeat(4,1fr)}
+    .opt{min-height:clamp(70px,26vh,110px)}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const COLORS = {
+  red:{name:"红色", hex:"#e8503a"}, yellow:{name:"黄色", hex:"#f5b731"},
+  blue:{name:"蓝色", hex:"#3f8fd8"}, green:{name:"绿色", hex:"#4aa96c"},
+  purple:{name:"紫色", hex:"#8a6bd4"}, orange:{name:"橙色", hex:"#ef8a3c"}
+};
+const KEYS = Object.keys(COLORS);
+const ROUNDS = 6;
+const app = document.getElementById("app");
+let state = {mode:null, round:0, plan:[], locked:false, right:0};
+
+/* ---------- 语音 ---------- */
+let voiceOn = true, zhVoice = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices() || [];
+    zhVoice = vs.find(v=>/zh[-_]?CN|Chinese|普通话|中文/i.test(v.lang+v.name)) || null;
+  }catch(e){}
+}
+if("speechSynthesis" in window){
+  pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+}
+function say(text){
+  if(!voiceOn || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = .92; u.pitch = 1.12; u.volume = 1;
+    if(zhVoice) u.voice = zhVoice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function blip(freq, dur){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    const ctx = window._ac || (window._ac = new AC());
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16, ctx.currentTime + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur + .02);
+  }catch(e){}
+}
+function hooray(el){
+  const emo = ["✨","🌟","👏","🎉"];
+  for(let i=0;i<5;i++){
+    const s = document.createElement("div");
+    s.className = "spark"; s.textContent = emo[i%emo.length];
+    const r = el ? el.getBoundingClientRect() : {left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+    s.style.left = (r.left + r.width/2 - 16 + (Math.random()*80-40)) + "px";
+    s.style.top  = (r.top + r.height/2 - 16) + "px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 950);
+  }
+  blip(880,.12); setTimeout(()=>blip(1180,.14),110);
+}
+
+/* ---------- 工具 ---------- */
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function sample(arr,n){ return shuffle(arr.slice()).slice(0,n); }
+
+/* ---------- 页面 ---------- */
+function screenStart(){
+  speechSynthesis && speechSynthesis.cancel();
+  app.innerHTML = `
+    <div class="panel grow">
+      <h1>认颜色 · 数一数</h1>
+      <p style="color:var(--muted)">给 3-6 岁孩子的小游戏 · 单次玩 10 分钟就够</p>
+      <div>
+        <span class="tag">《3-6岁儿童学习与发展指南》</span>
+        <span class="tag">科学·数学认知</span>
+        <span class="tag">语言·倾听与表达</span>
+      </div>
+      <h2>怎么玩</h2>
+      <p>① 手机横着或竖着都能玩，点大按钮，不用写字。<br>
+         ② 答对了会有语音和小星星，答错只抖动一下，不扣分、不计时、没有排名。<br>
+         ③ 建议家长在旁边陪着，跟着语音一起说颜色和数字——这一步比游戏本身更重要。</p>
+      <h2>给家长的一句话</h2>
+      <p>孩子认颜色和数数，靠的是“一边动手一边说出名字”。这个游戏只做一件事：给他一个反复说“红”“三”的机会。</p>
+      <h2>隐私</h2>
+      <p>纯本地运行，不联网、不收集任何数据、没有广告和内购。语音用的是手机自带的中文语音。</p>
+      <div class="row center" style="margin-top:18px">
+        <button class="btn" data-act="color">开始认颜色</button>
+        <button class="btn ghost" data-act="count">开始数一数</button>
+      </div>
+      <div class="row center" style="margin-top:10px">
+        <button class="btn ghost" style="font-size:15px;padding:10px 16px;min-height:44px" data-act="toggle-voice">语音：开</button>
+      </div>
+    </div>`;
+}
+
+function buildColorPlan(){
+  return Array.from({length:ROUNDS}, () => {
+    const target = KEYS[rnd(KEYS.length)];
+    const others = sample(KEYS.filter(k=>k!==target), 3);
+    return {target, options: shuffle([target, ...others])};
+  });
+}
+function buildCountPlan(){
+  return Array.from({length:ROUNDS}, () => {
+    const n = 2 + rnd(4); // 2-5
+    const set = new Set([n]);
+    while(set.size < 4){ const c = 1 + rnd(6); if(c!==n) set.add(c); }
+    return {n, options: shuffle([...set])};
+  });
+}
+
+function screenGame(){
+  state.round = 0; state.right = 0; state.locked = false;
+  state.plan = state.mode === "color" ? buildColorPlan() : buildCountPlan();
+  renderRound();
+}
+
+function bar(){
+  return `<div class="bar">
+    <button class="quit" data-act="home">← 回去</button>
+    <div class="dots">${state.plan.map((_,i)=>`<div class="dot ${i<state.round?"on":""}"></div>`).join("")}</div>
+  </div>`;
+}
+
+function renderRound(){
+  if(state.round >= state.plan.length){ return screenDone(); }
+  const q = state.plan[state.round];
+  state.locked = false;
+
+  if(state.mode === "color"){
+    const c = COLORS[q.target];
+    app.innerHTML = `
+      ${bar()}
+      <div class="prompt">点一点，哪个是「<b>${c.name}</b>」？</div>
+      <div class="stage grow">
+        <div class="target" style="background:${c.hex}22">
+          <div class="shape" style="background:${c.hex}"></div>
+        </div>
+      </div>
+      <div class="options c4">
+        ${q.options.map(k=>`<button class="opt" data-pick="${k}" aria-label="${COLORS[k].name}">
+            <span class="chip" style="background:${COLORS[k].hex}"></span></button>`).join("")}
+      </div>`;
+    say(`找一找，哪个是${c.name}`);
+  }else{
+    const icons = ["🍎","🍓","🐟","🌼","⭐","🎈"];
+    const icon = icons[rnd(icons.length)];
+    app.innerHTML = `
+      ${bar()}
+      <div class="prompt">数一数，一共有几个？</div>
+      <div class="stage grow">
+        <div class="counters">
+          ${Array.from({length:q.n},()=>`<div class="item">${icon}</div>`).join("")}
+        </div>
+      </div>
+      <div class="options c4">
+        ${q.options.map(n=>`<button class="opt" data-pick="${n}">${n}</button>`).join("")}
+      </div>`;
+    say("数一数，一共有几个呀");
+  }
+}
+
+function onPick(el, val){
+  if(state.locked) return;
+  const q = state.plan[state.round];
+  const ok = state.mode === "color" ? (val === q.target) : (Number(val) === q.n);
+  if(ok){
+    state.locked = true; state.right++;
+    el.classList.add("right");
+    const word = state.mode === "color" ? COLORS[q.target].name : `${q.n}个`;
+    say(`对了，${word}`);
+    hooray(el);
+    setTimeout(()=>{ state.round++; renderRound(); }, 950);
+  }else{
+    el.classList.add("wrong");
+    say("再试一次");
+    blip(220,.16);
+    setTimeout(()=>el.classList.remove("wrong"), 340);
+  }
+}
+
+function screenDone(){
+  const stars = "⭐".repeat(Math.max(1, Math.round(state.right / state.plan.length * 3)));
+  app.innerHTML = `
+    <div class="panel grow done">
+      <div class="stars">${stars}</div>
+      <h1 style="margin:0">全部完成啦！</h1>
+      <p style="font-size:18px;color:var(--muted);margin:0">答对 ${state.right} / ${state.plan.length}</p>
+      <p style="max-width:520px;color:var(--muted)">陪孩子把刚才的颜色和数字再大声说一遍，然后关掉屏幕，去房间里找一找这些颜色。</p>
+      <div class="row center">
+        <button class="btn" data-act="again">再来一次</button>
+        <button class="btn ghost" data-act="home">换一种玩法</button>
+      </div>
+    </div>`;
+  say(`太棒了，答对了${state.right}个`);
+  hooray();
+}
+
+/* ---------- 事件 ---------- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.pick !== undefined){ return onPick(b, b.dataset.pick); }
+  const act = b.dataset.act;
+  if(act === "color"){ state.mode="color"; screenGame(); }
+  else if(act === "count"){ state.mode="count"; screenGame(); }
+  else if(act === "again"){ screenGame(); }
+  else if(act === "home"){ screenStart(); }
+  else if(act === "toggle-voice"){
+    voiceOn = !voiceOn; b.textContent = "语音：" + (voiceOn ? "开" : "关");
+    if(!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel();
+  }
+});
+
+screenStart();
+</script>
+</body>
+</html>
