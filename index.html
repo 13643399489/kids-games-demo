@@ -214,7 +214,11 @@ function shape(k, color, style){
 /* 第 1-2 题差异大；第 3 题起干扰项优先同族，不够再补全池 */
 function distractors(all, target, n, fam, i){
   const rest = all.filter(k => k !== target);
-  if(i < 2) return sample(rest, n);
+  if(i < 2){
+    /* 前两题只给“差得远”的选项，别让同族形提前出现 */
+    const far = rest.filter(k => (fam[target] || []).indexOf(k) < 0);
+    return sample(far.length >= n ? far : rest, n);
+  }
   const near = shuffle((fam[target] || []).filter(k => rest.indexOf(k) >= 0));
   const far  = shuffle(rest.filter(k => near.indexOf(k) < 0));
   return shuffle(near.slice(0, n).concat(far.slice(0, Math.max(0, n - near.length))));
@@ -222,7 +226,10 @@ function distractors(all, target, n, fam, i){
 /* 数数的邻近：先取 n±1 / n±2 */
 function nearNumbers(n, nOpt, i){
   const rest = [1,2,3,4,5,6].filter(c => c !== n);
-  if(i < 2) return sample(rest, nOpt - 1);
+  if(i < 2){
+    const far = rest.filter(c => Math.abs(c - n) >= 2);
+    return sample(far.length >= nOpt-1 ? far : rest, nOpt-1);
+  }
   const near = shuffle([n-1,n+1,n-2,n+2].filter(c => c >= 1 && c <= 6 && c !== n));
   const far  = shuffle(rest.filter(c => near.indexOf(c) < 0));
   return shuffle(near.slice(0, nOpt-1).concat(far.slice(0, Math.max(0, nOpt-1-near.length))));
