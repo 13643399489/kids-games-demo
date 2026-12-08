@@ -3,7 +3,7 @@
  * 策略：安装时预缓存（cache-first），改版本号即整体换新。
  * 零外链：只接管本站（同源）资源，跨域请求一律不碰。
  */
-const VERSION = "2026.12.08-02";
+const VERSION = "2026.12.08-03";
 const CACHE = "kids-colors-count-" + VERSION;
 
 const PRECACHE = [
